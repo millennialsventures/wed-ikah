@@ -1,0 +1,204 @@
+/* Ported from the supplied invitation template's <style> block.
+   `body{...}` became `.invite-root{...}` so it only applies inside the
+   invitation page and never bleeds into /admin's Tailwind-based layout. */
+:root{
+  --olive:#4c513a; --olive-d:#3e4330;
+  --sage:#c5c9b2; --sage-m:#a7ab92;
+  --cream:#f2efe4; --ink:#2f3524; --nav:#d8d6c6;
+}
+.invite-root *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+.invite-root{background:#23261b;font-family:var(--font-cormorant), serif;color:var(--cream);display:flex;justify-content:center}
+.phone{width:100%;max-width:480px;background:var(--olive);min-height:100vh;position:relative;overflow-x:hidden}
+.sc{font-family:var(--font-pinyon), cursive;font-weight:400}
+
+/* ---------- top nav ---------- */
+#topnav{position:sticky;top:0;z-index:60;background:var(--olive);display:flex;justify-content:center;
+  gap:clamp(10px,4vw,22px);padding:14px 10px 13px;border-bottom:1px solid rgba(242,239,228,.08)}
+#topnav a{color:var(--nav);opacity:.72;text-decoration:none;font-size:clamp(13px,3.7vw,16px);transition:.3s;white-space:nowrap}
+#topnav a.on{opacity:1;font-weight:600;color:#fff}
+
+/* ---------- pages ---------- */
+.page{display:none;animation:fade .7s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- 1. cover ---------- */
+#p-invitation{min-height:calc(100vh - 52px);padding:30px 22px 50px;text-align:center}
+#p-invitation.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mailfrom{font-size:clamp(19px,5.2vw,24px);letter-spacing:.06em}
+.cover-names{font-size:clamp(40px,11.5vw,54px);line-height:1.1;margin:2px 0 -4px;color:#fff;position:relative;z-index:3}
+.env-wrap{width:min(100%,370px);margin:0 auto;position:relative;animation:float 5.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.env-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 16px 26px rgba(0,0,0,.32))}
+.clickopen{margin-top:16px;font-size:clamp(14px,4vw,17px);letter-spacing:.14em;color:var(--cream);background:none;border:0;
+  font-family:inherit;cursor:pointer;opacity:.9;transition:.3s}
+.clickopen:hover{opacity:1;letter-spacing:.2em}
+.typing{display:inline-block;overflow:hidden;white-space:nowrap;animation:type 1.7s steps(28) forwards;width:0}
+@keyframes type{to{width:100%}}
+
+/* ---------- collage stage ---------- */
+.stage{position:relative;width:100%}
+.stage .layer{position:absolute;left:0;top:0;transform-origin:0 0}
+.stage .layer>*{position:absolute}
+.sprig{position:absolute;height:auto;pointer-events:none;overflow:visible}
+
+.cdwrap{text-align:center}
+.cdwrap .lbl{font-family:var(--font-pinyon), cursive;font-size:31px;color:#fff;line-height:1;white-space:nowrap}
+.cdnum{font-family:var(--font-montserrat),sans-serif;font-weight:700;font-size:27px;letter-spacing:.04em;color:#fff;margin-top:2px}
+.cdlbls{display:flex;justify-content:space-between;font-family:var(--font-montserrat),sans-serif;font-weight:600;font-size:7px;letter-spacing:.13em;color:rgba(242,239,228,.8);margin-top:1px;padding:0 3px}
+
+.card-wavy{position:relative}
+.card-wavy>svg[data-wavy]{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wedcard{background:var(--sage);color:var(--ink);text-align:center;padding:20px 16px 24px;transform:rotate(1.6deg);
+  box-shadow:0 12px 26px rgba(0,0,0,.26)}
+.wedcard .top{font-size:11px;letter-spacing:.22em;line-height:1.75;position:relative;z-index:2}
+.wedcard .nm{font-family:var(--font-pinyon), cursive;font-size:38px;line-height:1.04;margin-top:6px;position:relative;z-index:2}
+.wedcard .amp{font-style:italic;font-family:var(--font-cormorant), serif;font-size:19px;display:block;margin:1px 0}
+
+.oval{position:relative;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
+.oval svg.shape{position:absolute;inset:0;width:100%;height:100%}
+.oval .curve{position:absolute;inset:0;z-index:2}
+.oval .curve text{font-size:7.6px;letter-spacing:.3em;fill:#fff}
+.oval .inner{position:relative;z-index:2;line-height:.92}
+.oval .d{font-weight:500;font-size:42px}
+.oval .m{font-family:var(--font-pinyon), cursive;font-size:52px;margin:-6px 0}
+.oval .y{font-weight:300;font-size:36px}
+
+.roundbtn{position:relative;background:none;border:0;padding:0;cursor:pointer;display:block}
+.roundbtn svg.shape{width:100%;height:auto;display:block}
+.roundbtn .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  font-family:var(--font-pinyon), cursive;color:var(--ink);font-size:30px;line-height:.98;pointer-events:none}
+.roundbtn:hover .fill{fill:#cfd3bd}
+
+.pol{background:#1b1e14;padding:6px 6px 0;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.pol .ph{aspect-ratio:1/.84;background:linear-gradient(150deg,#7f8a6c,#58613f);display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.2em}
+.pol .dt{text-align:center;font-size:8px;letter-spacing:.2em;color:#d8d6c6;padding:5px 0 6px}
+
+/* ---------- invitation text card ---------- */
+.invcard{position:relative;background:var(--olive-d);margin:30px 16px 0;padding:40px 26px 44px;text-align:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.invcard>svg.brd{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);overflow:visible}
+.invcard>*{position:relative;z-index:2}
+.invcard .bism{font-size:22px;line-height:2.1;margin-bottom:14px;color:#fff}
+.invcard .sal{font-size:clamp(14px,3.8vw,16px);line-height:1.75;font-style:italic;opacity:.92}
+.invcard .nm{font-size:clamp(14px,3.9vw,16px);letter-spacing:.14em;font-weight:500;margin:12px 0 2px}
+.invcard .amp{font-size:14px;opacity:.8}
+.invcard .serta{font-size:13px;font-style:italic;opacity:.8;margin:10px 0}
+.invcard .couple{font-size:clamp(15px,4.2vw,17px);letter-spacing:.16em;font-weight:600;margin-top:4px}
+.invcard .dgn{font-size:13px;font-style:italic;opacity:.85;margin:4px 0}
+
+/* ---------- lokasi ---------- */
+.lokasi{text-align:center;padding:54px 24px 10px}
+.lokasi h2{font-weight:400;font-size:clamp(27px,7.4vw,33px);letter-spacing:.08em;line-height:1.15;color:#fff}
+.estate{width:min(100%,360px);margin:18px auto 10px;display:block}
+.estate path,.estate rect,.estate ellipse{stroke:#f0eee2;fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.venue{font-size:clamp(25px,6.8vw,31px);letter-spacing:.05em;line-height:1.18;color:#fff;margin-top:6px}
+.row{display:flex;gap:14px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.vnotes{margin:22px auto 0;max-width:290px;text-align:left}
+.vnotes div{font-size:clamp(14px,3.8vw,15.5px);line-height:1.5;margin-bottom:9px;display:flex;gap:9px;opacity:.92}
+.vnotes i{font-style:normal;color:#cfd3bd}
+.pill{background:var(--sage-m);color:#2f3524;border:0;border-radius:11px;padding:13px 30px;font-family:inherit;
+  font-size:clamp(15px,4.1vw,17px);cursor:pointer;text-decoration:none;display:inline-block;
+  box-shadow:0 6px 14px rgba(0,0,0,.2);transition:.3s}
+.pill:hover{background:#b7bba2;transform:translateY(-2px)}
+.pill.sm{padding:11px 24px;font-size:14px}
+
+/* ---------- rsvp teaser ---------- */
+.gardenbg{position:absolute;inset:0;background:
+   radial-gradient(60% 50% at 50% 20%,rgba(255,255,255,.07),transparent 70%),
+   linear-gradient(170deg,#2e3a24,#4a5635 45%,#2a3320)}
+.gardenbg:after{content:'';position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(circle at 12% 18%,#dfe3cf 0 3px,transparent 4px),
+   radial-gradient(circle at 80% 12%,#e6e9d8 0 2.5px,transparent 3.5px),
+   radial-gradient(circle at 26% 82%,#e6e9d8 0 3.5px,transparent 4.5px),
+   radial-gradient(circle at 68% 90%,#dfe3cf 0 3px,transparent 4px),
+   radial-gradient(circle at 92% 62%,#e6e9d8 0 2.5px,transparent 3.5px),
+   radial-gradient(circle at 6% 55%,#e6e9d8 0 2px,transparent 3px)}
+.rsvpblock{position:relative;margin-top:44px;padding:52px 20px;overflow:hidden}
+.rsvpblock .inner{position:relative;z-index:2;width:min(100%,360px);margin:0 auto;cursor:pointer}
+.rsvpblock .inner svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.4))}
+.rsvpblock .klik{display:block;text-align:center;margin-top:-22px;position:relative;z-index:3;
+  font-size:clamp(16px,4.4vw,19px);letter-spacing:.1em;color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- salam / crest / contact ---------- */
+.salam{text-align:center;padding:52px 24px 0}
+.salam .t{font-family:var(--font-pinyon), cursive;font-size:clamp(42px,12vw,56px);line-height:1.02;color:#fff}
+.crest{width:min(76%,290px);margin:4px auto 0;display:block}
+.crest path,.crest ellipse{stroke:#f0eee2;fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.crest .mono{fill:#f4f2e8;stroke:none;font-size:64px;font-weight:500}
+.contact{text-align:center;padding:4px 26px 40px}
+.contact .q{font-size:clamp(16px,4.3vw,18.5px);line-height:1.55;margin-bottom:22px}
+.cols{display:flex;flex-wrap:wrap;gap:16px 18px;justify-content:center;max-width:360px;margin:0 auto}
+.col{flex:0 0 calc(50% - 9px);max-width:158px}
+.col .nm{font-size:clamp(17px,4.6vw,20px);letter-spacing:.16em;color:#fff;margin-bottom:12px}
+.col .pill{width:100%;text-align:center;margin-bottom:12px;padding:13px 6px}
+.wa{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+.wa svg{width:22px;height:22px;fill:#fff}
+.ret{display:inline-block;margin-top:26px;color:#fff;text-decoration:underline;text-underline-offset:4px;
+  font-size:clamp(15px,4.2vw,17px);background:none;border:0;font-family:inherit;cursor:pointer}
+.madeby{text-align:center;padding:26px 20px 48px;font-size:15px;color:rgba(242,239,228,.72)}
+.madeby b{display:block;letter-spacing:.14em;color:var(--cream);font-weight:500;margin-top:4px}
+.madeby a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(242,239,228,.3);padding-bottom:2px;transition:.3s}
+.madeby a:hover{border-color:var(--cream)}
+
+/* ---------- aturcara ---------- */
+#p-aturcara{padding:26px 16px 60px;position:relative;overflow:hidden}
+.arch{position:relative;width:min(100%,400px);margin:0 auto;background:var(--sage);color:var(--ink);
+  border-radius:200px 200px 10px 10px;padding:40px 22px 50px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.arch .ttl{text-align:center;position:relative;margin:10px 0 30px}
+.arch .ttl .a{font-size:clamp(28px,7.6vw,34px);letter-spacing:.14em;font-weight:500}
+.arch .ttl .m{font-family:var(--font-pinyon), cursive;font-size:clamp(30px,8.4vw,38px);display:block;margin-top:-18px;margin-left:36%}
+.bow{display:block;width:62%;margin:0 auto}
+.bow path{stroke:var(--ink);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tl{position:relative;padding-left:60px}
+.tl .dots{position:absolute;left:12px;top:8px;bottom:26px;width:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.tl .dots i{display:block;width:9px;height:9px;background:var(--ink);opacity:.85;
+  -webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat}
+.it{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.it:last-child{margin-bottom:0}
+.it .ic{width:40px;flex:none;margin-left:-46px}
+.it .ic svg{width:100%;height:auto;display:block}
+.it .ic path,.it .ic circle,.it .ic rect,.it .ic ellipse{stroke:var(--ink);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.it .tx .tm{font-size:clamp(12px,3.3vw,14px);letter-spacing:.04em;font-weight:500}
+.it .tx .ds{font-size:clamp(14px,3.9vw,16.5px);line-height:1.3}
+.petal{position:absolute;pointer-events:none;opacity:.75;animation:drift linear forwards;z-index:5}
+.petal svg{width:100%;height:100%}
+@keyframes drift{to{transform:translate(30px,108vh) rotate(420deg);opacity:0}}
+.backbtn{display:block;margin:34px auto 0}
+
+/* ---------- rsvp page ---------- */
+#p-rsvp{position:relative;min-height:calc(100vh - 52px);padding:34px 18px 56px;overflow:hidden}
+.formcard{position:relative;z-index:2;width:min(100%,400px);margin:0 auto;background:rgba(84,92,62,.72);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(242,239,228,.22);
+  border-radius:16px;padding:30px 22px 26px;box-shadow:0 16px 40px rgba(0,0,0,.33)}
+.formcard h2{font-weight:400;font-size:clamp(23px,6.2vw,28px);color:#fff;margin-bottom:20px}
+.formcard label.f{display:block;font-size:clamp(14px,3.8vw,16px);margin:16px 0 7px;opacity:.95}
+.formcard input,.formcard textarea{width:100%;background:rgba(255,255,255,.07);
+  border:1px solid rgba(242,239,228,.34);border-radius:7px;padding:11px 12px;color:#fff;font-family:inherit;
+  font-size:16px;outline:none;transition:.25s}
+.formcard input:focus,.formcard textarea:focus{border-color:#fff;background:rgba(255,255,255,.13)}
+.opt{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.1);border:1px solid rgba(242,239,228,.26);
+  border-radius:9px;padding:13px 14px;margin-bottom:11px;cursor:pointer;font-size:clamp(14px,3.9vw,16px);transition:.25s}
+.opt:hover{background:rgba(255,255,255,.16)}
+.opt input{appearance:none;width:15px;height:15px;border:1px solid var(--cream);border-radius:3px;flex:none;position:relative;cursor:pointer;padding:0}
+.opt input:checked{background:var(--cream)}
+.opt input:checked:after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;
+  border:solid var(--olive);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.opt:has(input:checked){background:rgba(255,255,255,.2);border-color:#fff}
+.sendbtn{width:100%;margin-top:22px;background:var(--sage);color:var(--ink);border:0;border-radius:9px;padding:14px;
+  font-family:inherit;font-size:clamp(16px,4.3vw,18px);cursor:pointer;transition:.3s}
+.sendbtn:hover{background:#d2d6c0}
+.done{display:none;text-align:center;padding:22px 6px 6px}
+.done.show{display:block}
+.done .t{font-family:var(--font-pinyon), cursive;font-size:40px;color:#fff}
+.done p{font-size:16px;margin-top:6px}
+
+.vinyl{cursor:pointer}
+.vinyl.spin .disc{animation:spin 4s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#20241a;color:#fff;
+  padding:11px 20px;border-radius:30px;font-size:14px;z-index:300;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
