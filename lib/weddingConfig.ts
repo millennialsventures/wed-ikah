@@ -77,9 +77,13 @@ export const CFG: WeddingConfig = {
   // TODO: letak nombor WhatsApp RSVP apabila ada
   whatsappRSVP: "",
 
-  // TODO: isi butiran hadiah. Kotak hadiah kekal tersembunyi selagi kosong.
-  // qrSrc: letak imej DuitNow QR di public/gift/ (cth "/gift/duitnow-qr.png").
-  gift: { bank: "", accountNo: "", accountName: "", qrSrc: "" },
+  // Tab "Pindahan Bank" muncul apabila bank & accountNo diisi.
+  gift: {
+    bank: "",
+    accountNo: "",
+    accountName: "Nurul Syafikah Binti Kamaruzaini",
+    qrSrc: "/gift/duitnow-qr.png",
+  },
 
   // TODO: nombor telefon ALONG & ANGAH belum diisi
   contacts: [
