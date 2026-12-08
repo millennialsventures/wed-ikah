@@ -32,6 +32,9 @@ export type WeddingConfig = {
   audioSrc: string;
   whatsappRSVP: string;
 
+  /** Gift box in the Doa section. Each tab only shows when its field is set. */
+  gift: { bank: string; accountNo: string; accountName: string; qrSrc: string };
+
   contacts: Contact[];
 
   aturcara: AturcaraItem[];
@@ -73,6 +76,10 @@ export const CFG: WeddingConfig = {
   audioSrc: "/music/keabadian-cinta.mp3",
   // TODO: letak nombor WhatsApp RSVP apabila ada
   whatsappRSVP: "",
+
+  // TODO: isi butiran hadiah. Kotak hadiah kekal tersembunyi selagi kosong.
+  // qrSrc: letak imej DuitNow QR di public/gift/ (cth "/gift/duitnow-qr.png").
+  gift: { bank: "", accountNo: "", accountName: "", qrSrc: "" },
 
   // TODO: nombor telefon ALONG & ANGAH belum diisi
   contacts: [

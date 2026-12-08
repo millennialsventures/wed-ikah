@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { supabase, type RsvpInsert } from "@/lib/supabase";
 import { CFG } from "@/lib/weddingConfig";
+import { Doa, Ucapan } from "@/components/DoaUcapan";
 import {
   BOW,
   ICONS,
@@ -561,6 +562,9 @@ export default function Invitation() {
             </div>
           </div>
 
+          <Doa />
+          <Ucapan refreshKey={rsvpDone} onRsvp={() => go("rsvp", true)} />
+
           <div className="salam">
             <div className="t rv">Salam Kasih,</div>
             <svg className="crest rv" viewBox="0 0 300 330" dangerouslySetInnerHTML={{ __html: monogramSeals.crest }} />
@@ -720,7 +724,8 @@ export default function Invitation() {
                 <label className="f" htmlFor="rMsg">
                   Ucapan kepada pengantin
                 </label>
-                <textarea id="rMsg" name="msg" rows={3} />
+                <textarea id="rMsg" name="msg" rows={3} placeholder="Semoga bahagia hingga ke syurga…" />
+                <p className="note">Ucapan anda akan dipaparkan bersama nama anda di laman ini.</p>
                 {rsvpError && <p style={{ color: "#f3b3b3", marginTop: 8 }}>{rsvpError}</p>}
                 <button className="sendbtn" type="submit" disabled={rsvpSubmitting}>
                   {rsvpSubmitting ? "Menghantar…" : "Hantar"}
