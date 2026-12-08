@@ -1,12 +1,5 @@
 export type AturcaraIcon =
-  | "invite"
-  | "arch"
-  | "rings"
-  | "camera"
-  | "music"
-  | "cake"
-  | "dine"
-  | "car";
+  "invite" | "arch" | "rings" | "camera" | "music" | "cake" | "dine" | "car";
 
 export type AturcaraItem = [time: string, desc: string, icon: AturcaraIcon];
 
@@ -39,6 +32,9 @@ export type WeddingConfig = {
   audioSrc: string;
   whatsappRSVP: string;
 
+  /** Gift box in the Doa section. Each tab only shows when its field is set. */
+  gift: { bank: string; accountNo: string; accountName: string; qrSrc: string };
+
   contacts: Contact[];
 
   aturcara: AturcaraItem[];
@@ -52,8 +48,11 @@ export const CFG: WeddingConfig = {
   monogram: "SI",
 
   // TODO: nama ibu pengantin lelaki belum diisi
-  parentsBride: ["KAMARUZAINI", "TUAN NOOR AKMAL BINTI TUAN MANSOR"],
-  parentsGroom: ["MOHAMMAD ZAHIR", "[ NAMA IBU ]"],
+  parentsBride: [
+    "KAMARUZAINI BIN ABD RAHMAN",
+    "TUAN NOOR AKMAL BINTI TUAN MANSOR",
+  ],
+  parentsGroom: ["MOHAMMAD ZAHIR BIN ISMAIL", "MAIZAN BINTI YUSOFF"],
 
   date: new Date("2027-01-23T11:00:00+08:00"),
   dateD: "23",
@@ -73,14 +72,19 @@ export const CFG: WeddingConfig = {
   createdBy: "MILLENNIALS VENTURES",
   createdByUrl: "https://millennialsventures.com/",
 
-  // TODO: letak path fail muzik & nombor WhatsApp RSVP apabila ada
-  audioSrc: "",
+  // Keabadian Cinta – Anuar Zain (saxophone cover by Wan Zariff)
+  audioSrc: "/music/keabadian-cinta.mp3",
+  // TODO: letak nombor WhatsApp RSVP apabila ada
   whatsappRSVP: "",
+
+  // TODO: isi butiran hadiah. Kotak hadiah kekal tersembunyi selagi kosong.
+  // qrSrc: letak imej DuitNow QR di public/gift/ (cth "/gift/duitnow-qr.png").
+  gift: { bank: "", accountNo: "", accountName: "", qrSrc: "" },
 
   // TODO: nombor telefon ALONG & ANGAH belum diisi
   contacts: [
-    { name: "ALONG", phone: "" },
-    { name: "ANGAH", phone: "" },
+    { name: "ALONG", phone: "60193739557" },
+    { name: "ANGAH", phone: "60196501508" },
     { name: "MAK", phone: "60126964492" },
     { name: "AYAH", phone: "60163609126" },
   ],

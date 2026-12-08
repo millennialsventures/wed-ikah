@@ -188,7 +188,7 @@ export function embossed(inner: string): string {
     '<g stroke="rgba(255,255,255,.5)" fill="none" stroke-width="1.6" stroke-linecap="round" transform="translate(-.9,-1.2)">' +
     inner +
     "</g>" +
-    '<g stroke="rgba(36,42,24,.46)" fill="none" stroke-width="1.6" stroke-linecap="round" transform="translate(.9,1.2)">' +
+    '<g stroke="rgba(14,20,36,.46)" fill="none" stroke-width="1.6" stroke-linecap="round" transform="translate(.9,1.2)">' +
     inner +
     "</g>"
   );
@@ -202,7 +202,7 @@ export function sealSVG(cx: number, cy: number, r: number, monogram: string): st
     cy +
     '" r="' +
     r +
-    '" fill="#ddd6b2" stroke="#b2aa82" stroke-width="1"/>' +
+    '" fill="#f4f3ef" stroke="#c9ccd3" stroke-width="1"/>' +
     '<circle cx="' +
     cx +
     '" cy="' +
@@ -217,7 +217,7 @@ export function sealSVG(cx: number, cy: number, r: number, monogram: string): st
     '" text-anchor="middle" font-family="var(--font-cormorant), serif" font-weight="600"' +
     ' font-size="' +
     r * 1.08 +
-    '" fill="#4a4a2e" letter-spacing="-1">' +
+    '" fill="#16203a" letter-spacing="-1">' +
     monogram +
     "</text></g>"
   );
@@ -243,7 +243,7 @@ export function closedEnvelopeMarkup(label: string, word: string, monogram: stri
     '<linearGradient id="g' +
     label +
     '" x1="0" y1="0" x2=".3" y2="1">' +
-    '<stop offset="0" stop-color="#a3ac86"/><stop offset=".45" stop-color="#919b76"/><stop offset="1" stop-color="#7c8664"/>' +
+    '<stop offset="0" stop-color="#3a4b72"/><stop offset=".45" stop-color="#2c3a5a"/><stop offset="1" stop-color="#1c2741"/>' +
     "</linearGradient></defs>" +
     '<rect x="' +
     x +
@@ -281,7 +281,7 @@ export function closedEnvelopeMarkup(label: string, word: string, monogram: stri
     x +
     " " +
     (y + 5) +
-    ' Z" fill="#2c3220" opacity=".85"/>' +
+    ' Z" fill="#0e1424" opacity=".85"/>' +
     (word
       ? '<text x="190" y="118" text-anchor="middle" font-family="var(--font-pinyon), cursive" font-size="58" fill="#fff">' +
         word +
@@ -303,7 +303,7 @@ export function openEnvelopeMarkup(monogram: string): string {
     const x = (58 + rand() * 252).toFixed(0),
       y = (70 + rand() * 66).toFixed(0);
     greens +=
-      '<g stroke="#9fae8a" fill="none" stroke-width="1.2">' +
+      '<g stroke="#8e97aa" fill="none" stroke-width="1.2">' +
       LEAF(x, y, (0.8 + rand() * 0.5).toFixed(2), (rand() * 360).toFixed(0)) +
       "</g>";
   }
@@ -311,19 +311,19 @@ export function openEnvelopeMarkup(monogram: string): string {
     const x = (62 + rand() * 234).toFixed(0),
       y = (74 + rand() * 72).toFixed(0),
       r = (5 + rand() * 10).toFixed(1);
-    const c = ["#f1f3e6", "#e4e8d4", "#eceee0", "#d9dec9"][Math.floor(rand() * 4)];
-    blooms += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" stroke="#c3c8ae" stroke-width=".6"/>';
+    const c = ["#f4f4f2", "#e3e6ec", "#eceef2", "#d3d8e1"][Math.floor(rand() * 4)];
+    blooms += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" stroke="#aab1bf" stroke-width=".6"/>';
   }
   return (
     '<defs><linearGradient id="go" x1="0" y1="0" x2=".3" y2="1">' +
-    '<stop offset="0" stop-color="#a3ac86"/><stop offset="1" stop-color="#7c8664"/></linearGradient>' +
+    '<stop offset="0" stop-color="#3a4b72"/><stop offset="1" stop-color="#1c2741"/></linearGradient>' +
     '<clipPath id="clo"><rect x="36" y="104" width="308" height="158" rx="3"/></clipPath>' +
     '<clipPath id="clflap"><path d="M36 104 L190 14 L344 104 L344 122 L190 32 L36 122 Z"/></clipPath></defs>' +
-    '<path d="M36 104 L190 14 L344 104 L344 122 L190 32 L36 122 Z" fill="#8d9771"/>' +
+    '<path d="M36 104 L190 14 L344 104 L344 122 L190 32 L36 122 Z" fill="#3a4a6e"/>' +
     '<g clip-path="url(#clflap)">' +
     embossed(floralField(360, 130, 91, 34)) +
     "</g>" +
-    '<rect x="52" y="54" width="276" height="120" rx="3" fill="#5c6744"/>' +
+    '<rect x="52" y="54" width="276" height="120" rx="3" fill="#e9ebf0"/>' +
     greens +
     blooms +
     '<rect x="36" y="104" width="308" height="158" rx="3" fill="url(#go)"/>' +
@@ -336,15 +336,17 @@ export function openEnvelopeMarkup(monogram: string): string {
 
 export function vinylMarkup(): string {
   return (
-    '<g class="disc"><circle cx="60" cy="60" r="58" fill="#15170f"/>' +
+    '<g class="disc"><circle cx="60" cy="60" r="58" fill="#0e1424"/>' +
     [52, 46, 40, 34, 28]
       .map((r) => '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="rgba(255,255,255,.1)" stroke-width=".8"/>')
       .join("") +
-    '<circle cx="60" cy="60" r="20" fill="#ddd6b2"/><circle cx="60" cy="60" r="3" fill="#15170f"/>' +
+    '<circle cx="60" cy="60" r="20" fill="#f4f3ef"/><circle class="spindle" cx="60" cy="60" r="3" fill="#0e1424"/>' +
     '<defs><path id="vArc" d="M60 60 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/></defs>' +
-    '<text font-family="var(--font-cormorant), serif" font-size="11" letter-spacing="2.6" fill="#efeadb">' +
+    '<text font-family="var(--font-cormorant), serif" font-size="11" letter-spacing="2.6" fill="#eef0f4">' +
     '<textPath href="#vArc" startOffset="27%">TAP TO PLAY</textPath></text></g>' +
-    '<path d="M56 54 L70 60 L56 66 Z" fill="#4c513a"/>'
+    // Both icons are drawn; CSS shows play or pause from the .vinyl.spin state.
+    '<path class="ico-play" d="M56 54 L70 60 L56 66 Z" fill="#1e2a44"/>' +
+    '<g class="ico-pause" fill="#1e2a44"><rect x="54" y="53.5" width="4" height="13" rx="1"/><rect x="62" y="53.5" width="4" height="13" rx="1"/></g>'
   );
 }
 
@@ -409,7 +411,7 @@ export const ICONS: Record<IconKey, string> = {
 };
 
 export const PETAL_SVG =
-  '<svg viewBox="0 0 20 20"><path d="M10 1c6 4 9 9 7 13s-9 5-13 1-3-10 6-14z" fill="#f0f1e6" opacity=".9"/></svg>';
+  '<svg viewBox="0 0 20 20"><path d="M10 1c6 4 9 9 7 13s-9 5-13 1-3-10 6-14z" fill="#eef0f4" opacity=".9"/></svg>';
 
 export const HEART_MASK_URL =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-9-6-9-12a5 5 0 019-3 5 5 0 019 3c0 6-9 12-9 12z'/%3E%3C/svg%3E\")";

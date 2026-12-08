@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import Image from "next/image";
+import { supabase, type RsvpInsert } from "@/lib/supabase";
 import { CFG } from "@/lib/weddingConfig";
+import { Doa, Ucapan } from "@/components/DoaUcapan";
 import {
   BOW,
   ICONS,
@@ -40,6 +42,8 @@ export default function Invitation() {
   const [rsvpDone, setRsvpDone] = useState(false);
   const [rsvpError, setRsvpError] = useState<string | null>(null);
   const [rsvpSubmitting, setRsvpSubmitting] = useState(false);
+  const [attending, setAttending] = useState(true);
+  const [guestCount, setGuestCount] = useState(1);
   const [waShareHref, setWaShareHref] = useState<string | null>(null);
   const [petals, setPetals] = useState<Petal[]>([]);
 
@@ -102,7 +106,7 @@ export default function Invitation() {
       if (!p) return;
       p.setAttribute("d", wavyRect(5, 5, w - 10, h - 10, 2.6, Math.max(4, Math.round(w / 26))));
       p.setAttribute("fill", "none");
-      p.setAttribute("stroke", s.dataset.stroke || "#2f3524");
+      p.setAttribute("stroke", s.dataset.stroke || "#16203a");
       p.setAttribute("stroke-width", "1.2");
     });
   }, []);
@@ -252,12 +256,16 @@ export default function Invitation() {
     const hadir = String(form.get("hadir") ?? "");
     const msg = String(form.get("msg") ?? "").trim();
 
-    const { error } = await supabase.from("rsvp_ikah").insert({
+    const isHadir = hadir.startsWith("Ya");
+    const payload: RsvpInsert = {
       name: nama,
-      attendance: hadir.startsWith("Ya") ? "hadir" : "tidak",
+      attendance: isHadir ? "hadir" : "tidak",
+      // DB requires 1–20; admin totals only count "hadir" rows.
+      guest_count: isHadir ? guestCount : 1,
       phone: tel || null,
       message: msg || null,
-    });
+    };
+    const { error } = await supabase.from("rsvp_ikah").insert(payload);
 
     setRsvpSubmitting(false);
     if (error) {
@@ -276,6 +284,7 @@ export default function Invitation() {
           tel +
           "\nKehadiran: " +
           hadir +
+          (isHadir ? "\nBilangan tetamu: " + guestCount : "") +
           "\nUcapan: " +
           msg
       );
@@ -356,12 +365,13 @@ export default function Invitation() {
                 <svg viewBox="0 0 380 290" dangerouslySetInnerHTML={{ __html: monogramSeals.open }} />
               </div>
 
-              <div
-                className={"rv vinyl" + (vinylSpin ? " spin" : "")}
-                style={{ left: 228, top: 40, width: 84, zIndex: 3 }}
-                onClick={toggleVinyl}
-              >
-                <svg viewBox="0 0 120 120" dangerouslySetInnerHTML={{ __html: monogramSeals.vinyl }} />
+              {/* `spin` lives on an inner element: if React re-rendered the
+                  .rv wrapper's className it would wipe the imperatively-added
+                  `in` class and the vinyl would vanish once music starts. */}
+              <div className="rv" style={{ left: 228, top: 40, width: 84, zIndex: 3 }}>
+                <div className={"vinyl" + (vinylSpin ? " spin" : "")} onClick={toggleVinyl}>
+                  <svg viewBox="0 0 120 120" dangerouslySetInnerHTML={{ __html: monogramSeals.vinyl }} />
+                </div>
               </div>
 
               <div className="rv card-wavy wedcard" style={{ left: 174, top: 138, width: 200, zIndex: 5 }}>
@@ -405,7 +415,7 @@ export default function Invitation() {
                   viewBox="0 0 200 232"
                   preserveAspectRatio="none"
                 >
-                  <path d={OVAL_SCALLOP_PATH} fill="#8e9875" stroke="rgba(255,255,255,.55)" strokeWidth={1} />
+                  <path d={OVAL_SCALLOP_PATH} fill="#33446a" stroke="rgba(223,226,232,.7)" strokeWidth={1} />
                 </svg>
                 <svg className="curve" viewBox="0 0 200 232">
                   <defs>
@@ -426,20 +436,23 @@ export default function Invitation() {
 
               <div className="rv" style={{ left: 248, top: 366, width: 132, zIndex: 4 }}>
                 <div className="pol">
-                  <div className="ph">FOTO</div>
-                  <div className="dt">20.02.2020</div>
+                  <div className="ph">
+                    <Image src="/photos/photo-1.jpg" alt="Syafikah" fill sizes="132px" />
+                  </div>
                 </div>
               </div>
               <div className="rv" style={{ left: 248, top: 530, width: 132, zIndex: 4 }}>
                 <div className="pol">
-                  <div className="ph">FOTO</div>
-                  <div className="dt">01.01.2021</div>
+                  <div className="ph">
+                    <Image src="/photos/photo-2.jpg" alt="Syafikah" fill sizes="132px" />
+                  </div>
                 </div>
               </div>
               <div className="rv" style={{ left: 248, top: 694, width: 132, zIndex: 4 }}>
                 <div className="pol">
-                  <div className="ph">FOTO</div>
-                  <div className="dt">22.02.2022</div>
+                  <div className="ph">
+                    <Image src="/photos/photo-3.jpg" alt="Syafikah & Izzat" fill sizes="132px" />
+                  </div>
                 </div>
               </div>
 
@@ -459,13 +472,13 @@ export default function Invitation() {
                 }}
               >
                 <svg className="shape" viewBox="0 0 200 200">
-                  <path className="fill" d={ROUNDBTN_SCALLOP_PATH} fill="#c5c9b2" stroke="rgba(47,53,36,.5)" strokeWidth={1} />
+                  <path className="fill" d={ROUNDBTN_SCALLOP_PATH} fill="#d6d9df" stroke="rgba(22,32,58,.5)" strokeWidth={1} />
                 </svg>
                 <svg
                   viewBox="0 0 240 64"
                   style={{ position: "absolute", left: "25%", top: "-8%", width: "50%" }}
                   dangerouslySetInnerHTML={{
-                    __html: BOW.replace(/<path /g, '<path stroke="#2f3524" fill="none" stroke-width="1.6" '),
+                    __html: BOW.replace(/<path /g, '<path stroke="#16203a" fill="none" stroke-width="1.6" '),
                   }}
                 />
                 <span className="t">
@@ -478,7 +491,7 @@ export default function Invitation() {
           </div>
 
           <div className="invcard rv">
-            <svg className="brd" preserveAspectRatio="none" data-wavy="1" data-stroke="rgba(242,239,228,.75)">
+            <svg className="brd" preserveAspectRatio="none" data-wavy="1" data-stroke="rgba(241,241,238,.75)">
               <path />
             </svg>
             <div>
@@ -548,6 +561,9 @@ export default function Invitation() {
               <span className="klik">KLIK UNTUK RSVP</span>
             </div>
           </div>
+
+          <Doa />
+          <Ucapan refreshKey={rsvpDone} onRsvp={() => go("rsvp", true)} />
 
           <div className="salam">
             <div className="t rv">Salam Kasih,</div>
@@ -672,17 +688,44 @@ export default function Invitation() {
                 <input type="tel" id="rTel" name="tel" />
                 <label className="f">Adakah anda akan hadir ke majlis kami?</label>
                 <label className="opt">
-                  <input type="radio" name="hadir" value="Ya, saya akan hadir" defaultChecked />
+                  <input type="radio" name="hadir" value="Ya, saya akan hadir" defaultChecked onChange={() => setAttending(true)} />
                   <span>Ya, saya akan hadir</span>
                 </label>
                 <label className="opt">
-                  <input type="radio" name="hadir" value="Maaf, saya tidak dapat hadir" />
+                  <input type="radio" name="hadir" value="Maaf, saya tidak dapat hadir" onChange={() => setAttending(false)} />
                   <span>Maaf, saya tidak dapat hadir</span>
                 </label>
+                {attending && (
+                  <>
+                    <label className="f" id="rPaxLbl">
+                      Bilangan tetamu
+                    </label>
+                    <div className="stepper" role="group" aria-labelledby="rPaxLbl">
+                      <button
+                        type="button"
+                        aria-label="Kurangkan bilangan tetamu"
+                        onClick={() => setGuestCount((n) => Math.max(1, n - 1))}
+                        disabled={guestCount <= 1}
+                      >
+                        −
+                      </button>
+                      <output aria-live="polite">{guestCount}</output>
+                      <button
+                        type="button"
+                        aria-label="Tambah bilangan tetamu"
+                        onClick={() => setGuestCount((n) => Math.min(20, n + 1))}
+                        disabled={guestCount >= 20}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </>
+                )}
                 <label className="f" htmlFor="rMsg">
                   Ucapan kepada pengantin
                 </label>
-                <textarea id="rMsg" name="msg" rows={3} />
+                <textarea id="rMsg" name="msg" rows={3} placeholder="Semoga bahagia hingga ke syurga…" />
+                <p className="note">Ucapan anda akan dipaparkan bersama nama anda di laman ini.</p>
                 {rsvpError && <p style={{ color: "#f3b3b3", marginTop: 8 }}>{rsvpError}</p>}
                 <button className="sendbtn" type="submit" disabled={rsvpSubmitting}>
                   {rsvpSubmitting ? "Menghantar…" : "Hantar"}
