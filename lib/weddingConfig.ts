@@ -10,7 +10,6 @@ export type WeddingConfig = {
   groom: string;
   brideFull: string;
   groomFull: string;
-  monogram: string;
 
   parentsBride: [string, string];
   parentsGroom: [string, string];
@@ -43,9 +42,8 @@ export type WeddingConfig = {
 export const CFG: WeddingConfig = {
   bride: "Syafikah",
   groom: "Izzat",
-  brideFull: "NURUL SYAFIKAH BINTI KAMARUZAINI",
-  groomFull: "MOHAMMAD IZZAT BIN MOHAMMAD ZAHIR",
-  monogram: "SI",
+  brideFull: "Nurul Syafikah Binti Kamaruzaini",
+  groomFull: "Mohammad Izzat Bin Mohammad Zahir",
 
   // TODO: nama ibu pengantin lelaki belum diisi
   parentsBride: [

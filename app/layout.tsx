@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat, Pinyon_Script } from "next/font/google";
+import { Alex_Brush, Cormorant_Garamond, Montserrat } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -10,8 +10,10 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const pinyonScript = Pinyon_Script({
-  variable: "--font-pinyon",
+// The site's single cursive/script treatment, used everywhere a name or
+// heading needs a flowing hand-lettered look.
+const alexBrush = Alex_Brush({
+  variable: "--font-alexbrush",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -36,7 +38,7 @@ export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
   return (
-    <html lang="ms" className={`${cormorant.variable} ${pinyonScript.variable} ${montserrat.variable}`}>
+    <html lang="ms" className={`${cormorant.variable} ${montserrat.variable} ${alexBrush.variable}`}>
       <body>{children}</body>
     </html>
   );

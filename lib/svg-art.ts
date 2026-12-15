@@ -194,7 +194,12 @@ export function embossed(inner: string): string {
   );
 }
 
-export function sealSVG(cx: number, cy: number, r: number, monogram: string): string {
+// Aspect ratio (width/height) of the si-logo-*.png monogram assets in public/monogram.
+const SI_LOGO_AR = 486 / 702;
+
+export function sealSVG(cx: number, cy: number, r: number): string {
+  const h = r * 1.3;
+  const w = h * SI_LOGO_AR;
   return (
     '<g><circle cx="' +
     cx +
@@ -210,20 +215,19 @@ export function sealSVG(cx: number, cy: number, r: number, monogram: string): st
     '" r="' +
     (r - 3.2) +
     '" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>' +
-    '<text x="' +
-    cx +
+    '<image href="/monogram/si-logo-navy.png" x="' +
+    (cx - w / 2) +
     '" y="' +
-    (cy + r * 0.34) +
-    '" text-anchor="middle" font-family="var(--font-cormorant), serif" font-weight="600"' +
-    ' font-size="' +
-    r * 1.08 +
-    '" fill="#16203a" letter-spacing="-1">' +
-    monogram +
-    "</text></g>"
+    (cy - h / 2) +
+    '" width="' +
+    w +
+    '" height="' +
+    h +
+    '"/></g>'
   );
 }
 
-export function closedEnvelopeMarkup(label: string, word: string, monogram: string): string {
+export function closedEnvelopeMarkup(label: string, word: string): string {
   const x = 16,
     y = 20,
     ew = 348,
@@ -283,15 +287,15 @@ export function closedEnvelopeMarkup(label: string, word: string, monogram: stri
     (y + 5) +
     ' Z" fill="#0e1424" opacity=".85"/>' +
     (word
-      ? '<text x="190" y="118" text-anchor="middle" font-family="var(--font-pinyon), cursive" font-size="58" fill="#fff">' +
+      ? '<text x="190" y="118" text-anchor="middle" font-family="var(--font-alexbrush), cursive" font-size="58" fill="#fff">' +
         word +
         "</text>"
       : "") +
-    sealSVG(190, 152, 22, monogram)
+    sealSVG(190, 152, 22)
   );
 }
 
-export function openEnvelopeMarkup(monogram: string): string {
+export function openEnvelopeMarkup(): string {
   let blooms = "",
     greens = "",
     rnd = 17;
@@ -330,7 +334,7 @@ export function openEnvelopeMarkup(monogram: string): string {
     '<g clip-path="url(#clo)">' +
     embossed(floralField(330, 180, 29)) +
     "</g>" +
-    sealSVG(190, 176, 21, monogram)
+    sealSVG(190, 176, 21)
   );
 }
 
@@ -377,7 +381,9 @@ export function estateMarkup(): string {
   );
 }
 
-export function crestMarkup(monogram: string): string {
+export function crestMarkup(): string {
+  const w = 82 * 0.9;
+  const h = w / SI_LOGO_AR;
   return (
     '<ellipse cx="150" cy="192" rx="82" ry="104"/><ellipse cx="150" cy="192" rx="90" ry="112"/>' +
     '<g transform="translate(30,14)">' +
@@ -387,9 +393,15 @@ export function crestMarkup(monogram: string): string {
     '<path d="M236 120 C270 134 278 170 256 188 c-18 14-36-2-28-18"/>' +
     '<path d="M52 198 C36 216 38 248 56 260 c14 9 26-4 20-16"/>' +
     '<path d="M248 198 C264 216 262 248 244 260 c-14 9-26-4-20-16"/>' +
-    '<text class="mono" x="150" y="216" text-anchor="middle">' +
-    monogram +
-    "</text>"
+    '<image href="/monogram/si-logo-white.png" x="' +
+    (150 - w / 2) +
+    '" y="' +
+    (196 - h / 2) +
+    '" width="' +
+    w +
+    '" height="' +
+    h +
+    '"/>'
   );
 }
 

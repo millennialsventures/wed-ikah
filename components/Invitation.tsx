@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { supabase, type RsvpInsert } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
+import type { WishRow } from "@/lib/supabase";
 import { CFG } from "@/lib/weddingConfig";
 import { Doa, Ucapan } from "@/components/DoaUcapan";
 import {
@@ -34,7 +35,7 @@ const WA_ICON = (
 
 type Petal = { id: number; left: number; size: number; duration: number };
 
-export default function Invitation() {
+export default function Invitation({ wishes }: { wishes: WishRow[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState<PageName>("invitation");
   const [vinylSpin, setVinylSpin] = useState(false);
@@ -60,7 +61,9 @@ export default function Invitation() {
   }, []);
 
   const go = useCallback((name: string, push: boolean) => {
-    const next = (PAGES as string[]).includes(name) ? (name as PageName) : "invitation";
+    const next = (PAGES as string[]).includes(name)
+      ? (name as PageName)
+      : "invitation";
     setPage(next);
     window.scrollTo(0, 0);
     if (push && location.hash !== "#" + next) location.hash = next;
@@ -104,7 +107,10 @@ export default function Invitation() {
       s.setAttribute("viewBox", "0 0 " + w + " " + h);
       const p = s.querySelector("path");
       if (!p) return;
-      p.setAttribute("d", wavyRect(5, 5, w - 10, h - 10, 2.6, Math.max(4, Math.round(w / 26))));
+      p.setAttribute(
+        "d",
+        wavyRect(5, 5, w - 10, h - 10, 2.6, Math.max(4, Math.round(w / 26))),
+      );
       p.setAttribute("fill", "none");
       p.setAttribute("stroke", s.dataset.stroke || "#16203a");
       p.setAttribute("stroke-width", "1.2");
@@ -141,7 +147,7 @@ export default function Invitation() {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.08 },
     );
     const activePage = root.querySelector(".page.on");
     activePage?.querySelectorAll(".rv").forEach((el) => {
@@ -286,7 +292,7 @@ export default function Invitation() {
           hadir +
           (isHadir ? "\nBilangan tetamu: " + guestCount : "") +
           "\nUcapan: " +
-          msg
+          msg,
       );
       setWaShareHref("https://wa.me/" + CFG.whatsappRSVP + "?text=" + t);
     }
@@ -294,14 +300,14 @@ export default function Invitation() {
 
   const monogramSeals = useMemo(
     () => ({
-      cover: closedEnvelopeMarkup("cover", "", CFG.monogram),
-      rsvp: closedEnvelopeMarkup("rsvp", "Rsvp", CFG.monogram),
-      open: openEnvelopeMarkup(CFG.monogram),
+      cover: closedEnvelopeMarkup("cover", ""),
+      rsvp: closedEnvelopeMarkup("rsvp", "Rsvp"),
+      open: openEnvelopeMarkup(),
       vinyl: vinylMarkup(),
       estate: estateMarkup(),
-      crest: crestMarkup(CFG.monogram),
+      crest: crestMarkup(),
     }),
-    []
+    [],
   );
 
   return (
@@ -321,16 +327,19 @@ export default function Invitation() {
               {name === "invitation"
                 ? "Invitation"
                 : name === "main"
-                ? "Main page"
-                : name === "aturcara"
-                ? "Aturcara Majlis"
-                : "Rsvp"}
+                  ? "Main page"
+                  : name === "aturcara"
+                    ? "Aturcara Majlis"
+                    : "Rsvp"}
             </a>
           ))}
         </nav>
 
         {/* ==================== 1. INVITATION ==================== */}
-        <section className={"page" + (page === "invitation" ? " on" : "")} id="p-invitation">
+        <section
+          className={"page" + (page === "invitation" ? " on" : "")}
+          id="p-invitation"
+        >
           <div className="mailfrom">
             <span className="typing">YOU&apos;VE GOT MAIL FROM</span>
           </div>
@@ -338,18 +347,9 @@ export default function Invitation() {
             {CFG.bride} &amp; {CFG.groom}
           </div>
           <div className="env-wrap rv">
-            <svg viewBox="0 0 380 260" dangerouslySetInnerHTML={{ __html: monogramSeals.cover }} />
-            <img
-              className="sprig"
-              src="/flowers/sprig.webp"
-              alt=""
-              style={{ left: "-10%", top: "4%", width: "36%", transform: "scaleX(-1)" }}
-            />
-            <img
-              className="sprig"
-              src="/flowers/sprig.webp"
-              alt=""
-              style={{ right: "-8%", bottom: "-6%", width: "34%", transform: "rotate(180deg)" }}
+            <svg
+              viewBox="0 0 380 260"
+              dangerouslySetInnerHTML={{ __html: monogramSeals.cover }}
             />
           </div>
           <button className="clickopen rv" onClick={openInvitation}>
@@ -358,23 +358,44 @@ export default function Invitation() {
         </section>
 
         {/* ==================== 2. MAIN PAGE ==================== */}
-        <section className={"page" + (page === "main" ? " on" : "")} id="p-main">
+        <section
+          className={"page" + (page === "main" ? " on" : "")}
+          id="p-main"
+        >
           <div className="stage" data-w="390" data-h="906">
             <div className="layer">
-              <div className="rv" style={{ left: 12, top: 0, width: 224, zIndex: 2 }}>
-                <svg viewBox="0 0 380 290" dangerouslySetInnerHTML={{ __html: monogramSeals.open }} />
+              <div
+                className="rv"
+                style={{ left: 12, top: 0, width: 224, zIndex: 2 }}
+              >
+                <svg
+                  viewBox="0 0 380 290"
+                  dangerouslySetInnerHTML={{ __html: monogramSeals.open }}
+                />
               </div>
 
               {/* `spin` lives on an inner element: if React re-rendered the
                   .rv wrapper's className it would wipe the imperatively-added
                   `in` class and the vinyl would vanish once music starts. */}
-              <div className="rv" style={{ left: 228, top: 40, width: 84, zIndex: 3 }}>
-                <div className={"vinyl" + (vinylSpin ? " spin" : "")} onClick={toggleVinyl}>
-                  <svg viewBox="0 0 120 120" dangerouslySetInnerHTML={{ __html: monogramSeals.vinyl }} />
+              <div
+                className="rv"
+                style={{ left: 228, top: 40, width: 84, zIndex: 3 }}
+              >
+                <div
+                  className={"vinyl" + (vinylSpin ? " spin" : "")}
+                  onClick={toggleVinyl}
+                >
+                  <svg
+                    viewBox="0 0 120 120"
+                    dangerouslySetInnerHTML={{ __html: monogramSeals.vinyl }}
+                  />
                 </div>
               </div>
 
-              <div className="rv card-wavy wedcard" style={{ left: 174, top: 138, width: 200, zIndex: 5 }}>
+              <div
+                className="rv card-wavy wedcard"
+                style={{ left: 174, top: 138, width: 200, zIndex: 5 }}
+              >
                 <svg preserveAspectRatio="none" data-wavy="1">
                   <path />
                 </svg>
@@ -388,18 +409,16 @@ export default function Invitation() {
                   <span className="amp">&amp;</span>
                   {CFG.groom}
                 </div>
-                <img
-                  className="sprig"
-                  src="/flowers/sprig.webp"
-                  alt=""
-                  style={{ left: -26, top: -30, width: 78, zIndex: 3 }}
-                />
               </div>
 
-              <div className="rv cdwrap" style={{ left: 4, top: 262, width: 190, zIndex: 6 }}>
+              <div
+                className="rv cdwrap"
+                style={{ left: 4, top: 262, width: 190, zIndex: 6 }}
+              >
                 <div className="lbl">Counting Days</div>
                 <div className="cdnum">
-                  <span>{cd.d}</span>:<span>{cd.h}</span>:<span>{cd.m}</span>:<span>{cd.s}</span>
+                  <span>{cd.d}</span>:<span>{cd.h}</span>:<span>{cd.m}</span>:
+                  <span>{cd.s}</span>
                 </div>
                 <div className="cdlbls">
                   <span>DAYS</span>
@@ -409,17 +428,35 @@ export default function Invitation() {
                 </div>
               </div>
 
-              <div className="rv oval" style={{ left: 0, top: 334, width: 212, height: 244, zIndex: 4 }}>
+              <div
+                className="rv oval"
+                style={{
+                  left: 0,
+                  top: 334,
+                  width: 212,
+                  height: 244,
+                  zIndex: 4,
+                }}
+              >
                 <svg
                   className="shape"
                   viewBox="0 0 200 232"
                   preserveAspectRatio="none"
                 >
-                  <path d={OVAL_SCALLOP_PATH} fill="#33446a" stroke="rgba(223,226,232,.7)" strokeWidth={1} />
+                  <path
+                    d={OVAL_SCALLOP_PATH}
+                    fill="#33446a"
+                    stroke="rgba(223,226,232,.7)"
+                    strokeWidth={1}
+                  />
                 </svg>
                 <svg className="curve" viewBox="0 0 200 232">
                   <defs>
-                    <path id="arcSTD" d="M30 160 A 74 92 0 0 1 48 44" fill="none" />
+                    <path
+                      id="arcSTD"
+                      d="M30 160 A 74 92 0 0 1 48 44"
+                      fill="none"
+                    />
                   </defs>
                   <text>
                     <textPath href="#arcSTD" startOffset="2%">
@@ -434,34 +471,51 @@ export default function Invitation() {
                 </div>
               </div>
 
-              <div className="rv" style={{ left: 248, top: 366, width: 132, zIndex: 4 }}>
+              <div
+                className="rv"
+                style={{ left: 248, top: 366, width: 132, zIndex: 4 }}
+              >
                 <div className="pol">
                   <div className="ph">
-                    <Image src="/photos/photo-1.jpg" alt="Syafikah" fill sizes="132px" />
+                    <Image
+                      src="/photos/photo-1.jpg"
+                      alt="Syafikah"
+                      fill
+                      sizes="132px"
+                    />
                   </div>
                 </div>
               </div>
-              <div className="rv" style={{ left: 248, top: 530, width: 132, zIndex: 4 }}>
+              <div
+                className="rv"
+                style={{ left: 248, top: 530, width: 132, zIndex: 4 }}
+              >
                 <div className="pol">
                   <div className="ph">
-                    <Image src="/photos/photo-2.jpg" alt="Syafikah" fill sizes="132px" />
+                    <Image
+                      src="/photos/photo-2.jpg"
+                      alt="Syafikah"
+                      fill
+                      sizes="132px"
+                    />
                   </div>
                 </div>
               </div>
-              <div className="rv" style={{ left: 248, top: 694, width: 132, zIndex: 4 }}>
+              <div
+                className="rv"
+                style={{ left: 248, top: 694, width: 132, zIndex: 4 }}
+              >
                 <div className="pol">
                   <div className="ph">
-                    <Image src="/photos/photo-3.jpg" alt="Syafikah & Izzat" fill sizes="132px" />
+                    <Image
+                      src="/photos/photo-3.jpg"
+                      alt="Syafikah & Izzat"
+                      fill
+                      sizes="132px"
+                    />
                   </div>
                 </div>
               </div>
-
-              <img
-                className="sprig rv"
-                src="/flowers/sprig.webp"
-                alt=""
-                style={{ left: 168, top: 566, width: 100, zIndex: 6 }}
-              />
 
               <button
                 className="rv roundbtn"
@@ -472,13 +526,27 @@ export default function Invitation() {
                 }}
               >
                 <svg className="shape" viewBox="0 0 200 200">
-                  <path className="fill" d={ROUNDBTN_SCALLOP_PATH} fill="#d6d9df" stroke="rgba(22,32,58,.5)" strokeWidth={1} />
+                  <path
+                    className="fill"
+                    d={ROUNDBTN_SCALLOP_PATH}
+                    fill="#d6d9df"
+                    stroke="rgba(22,32,58,.5)"
+                    strokeWidth={1}
+                  />
                 </svg>
                 <svg
                   viewBox="0 0 240 64"
-                  style={{ position: "absolute", left: "25%", top: "-8%", width: "50%" }}
+                  style={{
+                    position: "absolute",
+                    left: "25%",
+                    top: "-8%",
+                    width: "50%",
+                  }}
                   dangerouslySetInnerHTML={{
-                    __html: BOW.replace(/<path /g, '<path stroke="#16203a" fill="none" stroke-width="1.6" '),
+                    __html: BOW.replace(
+                      /<path /g,
+                      '<path stroke="#16203a" fill="none" stroke-width="1.6" ',
+                    ),
                   }}
                 />
                 <span className="t">
@@ -491,27 +559,35 @@ export default function Invitation() {
           </div>
 
           <div className="invcard rv">
-            <svg className="brd" preserveAspectRatio="none" data-wavy="1" data-stroke="rgba(241,241,238,.75)">
+            <svg
+              className="brd"
+              preserveAspectRatio="none"
+              data-wavy="1"
+              data-stroke="rgba(241,241,238,.75)"
+            >
               <path />
             </svg>
             <div>
               <div className="bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-              <div className="sal">
-                Assalamualaikum &amp; Salam Sejahtera.
-                <br />
-                Undangan Majlis Perkahwinan dari
-              </div>
+              <div className="sal">Jemputan ikhlas daripada:</div>
+              {/* CFG.parentsBride actually holds the groom's parents despite the field name */}
               <div className="nm">{CFG.parentsBride[0]}</div>
               <div className="amp">&amp;</div>
               <div className="nm">{CFG.parentsBride[1]}</div>
-              <div className="serta">serta</div>
-              <div className="nm">{CFG.parentsGroom[0]}</div>
-              <div className="amp">&amp;</div>
-              <div className="nm">{CFG.parentsGroom[1]}</div>
-              <div className="serta">ke majlis perkahwinan anakanda kami</div>
-              <div className="couple">{CFG.brideFull}</div>
-              <div className="dgn">dengan pasangannya</div>
+              <div className="serta">
+                Dengan penuh kesyukuran, kami mempersilakan
+              </div>
+              <div className="gelaran">
+                Tan Sri | Puan Sri | Dato&rsquo; Seri | Datin Seri | Dato&rsquo; |
+                Datin | Tuan | Puan | Encik | Cik
+              </div>
+              <div className="serta">
+                seisi keluarga hadir ke majlis perkahwinan anakanda kami
+                bersama pasangannya:
+              </div>
               <div className="couple">{CFG.groomFull}</div>
+              <div className="amp">&amp;</div>
+              <div className="couple">{CFG.brideFull}</div>
             </div>
           </div>
 
@@ -521,7 +597,11 @@ export default function Invitation() {
               <br />
               MAJLIS
             </h2>
-            <svg className="estate rv" viewBox="0 0 420 230" dangerouslySetInnerHTML={{ __html: monogramSeals.estate }} />
+            <svg
+              className="estate rv"
+              viewBox="0 0 420 230"
+              dangerouslySetInnerHTML={{ __html: monogramSeals.estate }}
+            />
             <div className="venue rv">
               {CFG.venueLines.map((line, i) => (
                 <span key={i}>
@@ -539,10 +619,20 @@ export default function Invitation() {
               ))}
             </div>
             <div className="row rv">
-              <a className="pill" href={CFG.mapsUrl} target="_blank" rel="noopener">
+              <a
+                className="pill"
+                href={CFG.mapsUrl}
+                target="_blank"
+                rel="noopener"
+              >
                 Google Maps
               </a>
-              <a className="pill" href={CFG.wazeUrl} target="_blank" rel="noopener">
+              <a
+                className="pill"
+                href={CFG.wazeUrl}
+                target="_blank"
+                rel="noopener"
+              >
                 Waze
               </a>
             </div>
@@ -557,20 +647,50 @@ export default function Invitation() {
                 go("rsvp", true);
               }}
             >
-              <svg viewBox="0 0 380 260" dangerouslySetInnerHTML={{ __html: monogramSeals.rsvp }} />
+              <svg
+                viewBox="0 0 380 260"
+                dangerouslySetInnerHTML={{ __html: monogramSeals.rsvp }}
+              />
               <span className="klik">KLIK UNTUK RSVP</span>
             </div>
           </div>
 
-          <Doa />
-          <Ucapan refreshKey={rsvpDone} onRsvp={() => go("rsvp", true)} />
+          <div className="ucapanblock">
+            <h2 className="rv">
+              UCAPAN
+              <br />
+              &amp; DOA
+            </h2>
+            {wishes.length === 0 ? (
+              <p className="empty rv">
+                Belum ada ucapan lagi. Jadilah yang pertama menitipkan doa
+                melalui RSVP.
+              </p>
+            ) : (
+              <ul className="ucapanlist rv">
+                {wishes.map((w) => (
+                  <li key={w.id}>
+                    <blockquote>&ldquo;{w.message}&rdquo;</blockquote>
+                    <cite>— {w.name}</cite>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
           <div className="salam">
             <div className="t rv">Salam Kasih,</div>
-            <svg className="crest rv" viewBox="0 0 300 330" dangerouslySetInnerHTML={{ __html: monogramSeals.crest }} />
+            <svg
+              className="crest rv"
+              viewBox="0 0 300 330"
+              dangerouslySetInnerHTML={{ __html: monogramSeals.crest }}
+            />
           </div>
           <div className="contact">
-            <p className="q rv">Jika ada sebarang pertanyaan, boleh hubungi nombor di bawah melalui Whatsapp:</p>
+            <p className="q rv">
+              Jika ada sebarang pertanyaan, boleh hubungi nombor di bawah
+              melalui Whatsapp:
+            </p>
             <div className="cols rv">
               {CFG.contacts.map((c) => {
                 const hasPhone = Boolean(c.phone);
@@ -587,7 +707,13 @@ export default function Invitation() {
                     <a className="pill" href={tel} onClick={onMissing}>
                       PHONE
                     </a>
-                    <a className="wa" href={wa} target="_blank" rel="noopener" onClick={onMissing}>
+                    <a
+                      className="wa"
+                      href={wa}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={onMissing}
+                    >
                       {WA_ICON}WhatsApp
                     </a>
                   </div>
@@ -619,9 +745,16 @@ export default function Invitation() {
         </section>
 
         {/* ==================== 3. ATURCARA ==================== */}
-        <section className={"page" + (page === "aturcara" ? " on" : "")} id="p-aturcara">
+        <section
+          className={"page" + (page === "aturcara" ? " on" : "")}
+          id="p-aturcara"
+        >
           <div className="arch rv">
-            <svg className="bow" viewBox="0 0 240 64" dangerouslySetInnerHTML={{ __html: BOW }} />
+            <svg
+              className="bow"
+              viewBox="0 0 240 64"
+              dangerouslySetInnerHTML={{ __html: BOW }}
+            />
             <div className="ttl">
               <span className="a">ATURCARA</span>
               <span className="m">Majlis</span>
@@ -635,7 +768,10 @@ export default function Invitation() {
               {CFG.aturcara.map((item, i) => (
                 <div className="it" key={i}>
                   <div className="ic">
-                    <svg viewBox="0 0 44 52" dangerouslySetInnerHTML={{ __html: ICONS[item[2]] }} />
+                    <svg
+                      viewBox="0 0 44 52"
+                      dangerouslySetInnerHTML={{ __html: ICONS[item[2]] }}
+                    />
                   </div>
                   <div className="tx">
                     <div className="tm">{item[0]}</div>
@@ -644,7 +780,12 @@ export default function Invitation() {
                 </div>
               ))}
             </div>
-            <svg className="bow" viewBox="0 0 240 64" style={{ marginTop: 34 }} dangerouslySetInnerHTML={{ __html: BOW }} />
+            <svg
+              className="bow"
+              viewBox="0 0 240 64"
+              style={{ marginTop: 34 }}
+              dangerouslySetInnerHTML={{ __html: BOW }}
+            />
           </div>
           {petals.map((p) => (
             <div
@@ -672,7 +813,10 @@ export default function Invitation() {
         </section>
 
         {/* ==================== 4. RSVP ==================== */}
-        <section className={"page" + (page === "rsvp" ? " on" : "")} id="p-rsvp">
+        <section
+          className={"page" + (page === "rsvp" ? " on" : "")}
+          id="p-rsvp"
+        >
           <div className="gardenbg" />
           <div className="formcard rv">
             <h2>Sila sahkan kehadiran anda</h2>
@@ -686,13 +830,26 @@ export default function Invitation() {
                   No Telefon
                 </label>
                 <input type="tel" id="rTel" name="tel" />
-                <label className="f">Adakah anda akan hadir ke majlis kami?</label>
+                <label className="f">
+                  Adakah anda akan hadir ke majlis kami?
+                </label>
                 <label className="opt">
-                  <input type="radio" name="hadir" value="Ya, saya akan hadir" defaultChecked onChange={() => setAttending(true)} />
+                  <input
+                    type="radio"
+                    name="hadir"
+                    value="Ya, saya akan hadir"
+                    defaultChecked
+                    onChange={() => setAttending(true)}
+                  />
                   <span>Ya, saya akan hadir</span>
                 </label>
                 <label className="opt">
-                  <input type="radio" name="hadir" value="Maaf, saya tidak dapat hadir" onChange={() => setAttending(false)} />
+                  <input
+                    type="radio"
+                    name="hadir"
+                    value="Maaf, saya tidak dapat hadir"
+                    onChange={() => setAttending(false)}
+                  />
                   <span>Maaf, saya tidak dapat hadir</span>
                 </label>
                 {attending && (
@@ -700,7 +857,11 @@ export default function Invitation() {
                     <label className="f" id="rPaxLbl">
                       Bilangan tetamu
                     </label>
-                    <div className="stepper" role="group" aria-labelledby="rPaxLbl">
+                    <div
+                      className="stepper"
+                      role="group"
+                      aria-labelledby="rPaxLbl"
+                    >
                       <button
                         type="button"
                         aria-label="Kurangkan bilangan tetamu"
@@ -713,7 +874,9 @@ export default function Invitation() {
                       <button
                         type="button"
                         aria-label="Tambah bilangan tetamu"
-                        onClick={() => setGuestCount((n) => Math.min(20, n + 1))}
+                        onClick={() =>
+                          setGuestCount((n) => Math.min(20, n + 1))
+                        }
                         disabled={guestCount >= 20}
                       >
                         +
@@ -724,10 +887,23 @@ export default function Invitation() {
                 <label className="f" htmlFor="rMsg">
                   Ucapan kepada pengantin
                 </label>
-                <textarea id="rMsg" name="msg" rows={3} placeholder="Semoga bahagia hingga ke syurga…" />
-                <p className="note">Ucapan anda akan dipaparkan bersama nama anda di laman ini.</p>
-                {rsvpError && <p style={{ color: "#f3b3b3", marginTop: 8 }}>{rsvpError}</p>}
-                <button className="sendbtn" type="submit" disabled={rsvpSubmitting}>
+                <textarea
+                  id="rMsg"
+                  name="msg"
+                  rows={3}
+                  placeholder="Semoga bahagia hingga ke syurga…"
+                />
+                <p className="note">
+                  Ucapan anda akan dipaparkan bersama nama anda di laman ini.
+                </p>
+                {rsvpError && (
+                  <p style={{ color: "#f3b3b3", marginTop: 8 }}>{rsvpError}</p>
+                )}
+                <button
+                  className="sendbtn"
+                  type="submit"
+                  disabled={rsvpSubmitting}
+                >
                   {rsvpSubmitting ? "Menghantar…" : "Hantar"}
                 </button>
               </form>
@@ -736,7 +912,13 @@ export default function Invitation() {
               <div className="t">Terima Kasih</div>
               <p>Kehadiran anda telah direkodkan.</p>
               {waShareHref && (
-                <a className="pill sm" style={{ marginTop: 16 }} target="_blank" rel="noopener" href={waShareHref}>
+                <a
+                  className="pill sm"
+                  style={{ marginTop: 16 }}
+                  target="_blank"
+                  rel="noopener"
+                  href={waShareHref}
+                >
                   Hantar melalui WhatsApp
                 </a>
               )}
