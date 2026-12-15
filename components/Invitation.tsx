@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
-import type { WishRow } from "@/lib/supabase";
+import type { RsvpInsert, WishRow } from "@/lib/supabase";
 import { CFG } from "@/lib/weddingConfig";
 import { Doa, Ucapan } from "@/components/DoaUcapan";
 import {
