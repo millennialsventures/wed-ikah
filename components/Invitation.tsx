@@ -10,6 +10,8 @@ import {
   BOW,
   ICONS,
   PETAL_SVG,
+  LEAF_PARTICLE_SVG,
+  BLOOM_PARTICLE_SVG,
   HEART_MASK_URL,
   closedEnvelopeMarkup,
   crestMarkup,
@@ -33,7 +35,20 @@ const WA_ICON = (
   </svg>
 );
 
-type Petal = { id: number; left: number; size: number; duration: number };
+type PetalShape = "petal" | "leaf" | "bloom";
+type Petal = {
+  id: number;
+  left: number;
+  size: number;
+  duration: number;
+  shape: PetalShape;
+};
+const PETAL_SHAPES: PetalShape[] = ["petal", "leaf", "bloom"];
+const PETAL_SHAPE_SVG: Record<PetalShape, string> = {
+  petal: PETAL_SVG,
+  leaf: LEAF_PARTICLE_SVG,
+  bloom: BLOOM_PARTICLE_SVG,
+};
 
 export default function Invitation({ wishes }: { wishes: WishRow[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -194,10 +209,11 @@ export default function Invitation({ wishes }: { wishes: WishRow[] }) {
     return () => clearInterval(id);
   }, []);
 
-  // falling petals, only while the aturcara page is active
+  // Ambient falling petals/leaves/blooms, running continuously site-wide
+  // (not tied to which page is active). Skipped entirely for users who
+  // prefer reduced motion.
   useEffect(() => {
-    if (page !== "aturcara") {
-      if (petalInterval.current) clearInterval(petalInterval.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
     const spawn = () => {
@@ -205,16 +221,17 @@ export default function Invitation({ wishes }: { wishes: WishRow[] }) {
       const left = Math.random() * 100;
       const size = 8 + Math.random() * 10;
       const duration = 7 + Math.random() * 6;
-      setPetals((p) => [...p, { id, left, size, duration }]);
+      const shape = PETAL_SHAPES[Math.floor(Math.random() * PETAL_SHAPES.length)];
+      setPetals((p) => [...p, { id, left, size, duration, shape }]);
       setTimeout(() => setPetals((p) => p.filter((x) => x.id !== id)), 14000);
     };
     const kicks = [0, 1, 2].map((i) => setTimeout(spawn, i * 600));
-    petalInterval.current = setInterval(spawn, 1400);
+    petalInterval.current = setInterval(spawn, 2000);
     return () => {
       kicks.forEach(clearTimeout);
       if (petalInterval.current) clearInterval(petalInterval.current);
     };
-  }, [page]);
+  }, []);
 
   // --heart custom property used by the aturcara timeline's dot mask
   useEffect(() => {
@@ -313,6 +330,22 @@ export default function Invitation({ wishes }: { wishes: WishRow[] }) {
   return (
     <div className="invite-root" ref={rootRef}>
       <div className="phone">
+        <div className="petal-field">
+          {petals.map((p) => (
+            <div
+              className="petal"
+              key={p.id}
+              style={{
+                left: p.left + "%",
+                top: -20,
+                width: p.size,
+                height: p.size,
+                animationDuration: p.duration + "s",
+              }}
+              dangerouslySetInnerHTML={{ __html: PETAL_SHAPE_SVG[p.shape] }}
+            />
+          ))}
+        </div>
         <nav id="topnav">
           {PAGES.map((name) => (
             <a
@@ -789,20 +822,6 @@ export default function Invitation({ wishes }: { wishes: WishRow[] }) {
               dangerouslySetInnerHTML={{ __html: BOW }}
             />
           </div>
-          {petals.map((p) => (
-            <div
-              className="petal"
-              key={p.id}
-              style={{
-                left: p.left + "%",
-                top: -20,
-                width: p.size,
-                height: p.size,
-                animationDuration: p.duration + "s",
-              }}
-              dangerouslySetInnerHTML={{ __html: PETAL_SVG }}
-            />
-          ))}
           <button
             className="pill backbtn"
             onClick={(e) => {
