@@ -31,9 +31,9 @@ export function Doa() {
   return (
     <div className="doa">
       <p className="quote rv">
-        &ldquo;Semoga Allah memberkati perkahwinan ini dengan kasih sayang,
-        mengurniakan zuriat yang soleh, dan mengikat kedua-duanya dalam
-        ketenangan hati.&rdquo;
+        &ldquo;Semoga rumah tangga ini sentiasa dinaungi rahmat Allah,
+        dipenuhi dengan sakinah, mawaddah dan rahmah, serta kekal bahagia
+        hingga ke syurga.&rdquo;
       </p>
       <p className="restu rv">
         — Doa restu anda adalah hadiah yang paling bermakna —

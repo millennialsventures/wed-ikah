@@ -678,6 +678,8 @@ export default function Invitation({ wishes }: { wishes: WishRow[] }) {
             )}
           </div>
 
+          <Doa />
+
           <div className="salam">
             <div className="t rv">Salam Kasih,</div>
             <svg
