@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Alex_Brush, Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Montserrat } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -11,9 +11,11 @@ const cormorant = Cormorant_Garamond({
 });
 
 // The site's single cursive/script treatment, used everywhere a name or
-// heading needs a flowing hand-lettered look.
-const alexBrush = Alex_Brush({
-  variable: "--font-alexbrush",
+// heading needs a flowing hand-lettered look. Matches the font family used
+// on the sibling wed-nisah site for visual consistency across the couple's
+// sites.
+const greatVibes = Great_Vibes({
+  variable: "--font-greatvibes",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -38,7 +40,7 @@ export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
   return (
-    <html lang="ms" className={`${cormorant.variable} ${montserrat.variable} ${alexBrush.variable}`}>
+    <html lang="ms" className={`${cormorant.variable} ${montserrat.variable} ${greatVibes.variable}`}>
       <body>{children}</body>
     </html>
   );

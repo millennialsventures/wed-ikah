@@ -287,7 +287,7 @@ export function closedEnvelopeMarkup(label: string, word: string): string {
     (y + 5) +
     ' Z" fill="#0e1424" opacity=".85"/>' +
     (word
-      ? '<text x="190" y="118" text-anchor="middle" font-family="var(--font-alexbrush), cursive" font-size="58" fill="#fff">' +
+      ? '<text x="190" y="118" text-anchor="middle" font-family="var(--font-greatvibes), cursive" font-size="58" fill="#fff">' +
         word +
         "</text>"
       : "") +

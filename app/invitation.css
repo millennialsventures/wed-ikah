@@ -50,7 +50,7 @@
     overflow-x: hidden;
 }
 .sc {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-weight: 400;
 }
 
@@ -196,7 +196,7 @@
     text-align: center;
 }
 .cdwrap .lbl {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-size: 31px;
     color: #fff;
     line-height: 1;
@@ -248,7 +248,7 @@
     z-index: 2;
 }
 .wedcard .nm {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-size: 38px;
     line-height: 1.04;
     margin-top: 6px;
@@ -297,7 +297,7 @@
     font-size: 42px;
 }
 .oval .m {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-size: 52px;
     margin: -6px 0;
 }
@@ -326,7 +326,7 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     color: var(--ink);
     font-size: 30px;
     line-height: 0.98;
@@ -439,7 +439,7 @@
     line-height: 1.6;
 }
 .invcard .couple {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-size: clamp(26px, 7.4vw, 34px);
     line-height: 1.25;
     margin-top: 6px;
@@ -637,7 +637,7 @@
     padding: 52px 24px 0;
 }
 .salam .t {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-size: clamp(42px, 12vw, 56px);
     line-height: 1.02;
     color: #fff;
@@ -783,7 +783,7 @@
     font-weight: 500;
 }
 .arch .ttl .m {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-size: clamp(30px, 8.4vw, 38px);
     display: block;
     margin-top: -18px;
@@ -1040,7 +1040,7 @@
     display: block;
 }
 .done .t {
-    font-family: var(--font-alexbrush), cursive;
+    font-family: var(--font-greatvibes), cursive;
     font-size: 40px;
     color: #fff;
 }
