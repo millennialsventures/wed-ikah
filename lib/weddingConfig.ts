@@ -58,14 +58,17 @@ export const CFG: WeddingConfig = {
   dateY: "2027",
   eventTitle: "Walimatulurus Syafikah & Izzat",
 
-  venueLines: ["MAGICA · TIFFANY HALL", "STAR AVENUE"],
+  venueLines: ["TIFFANY SUITE · MAGICA SUBANG HALL", "STAR AVENUE LIFESTYLE MALL"],
   venueNotes: [
+    "No. 3, Jalan Zuhal U5/179, 40150 Shah Alam, Selangor",
     "Ambil lift ke tingkat 3",
     "Parking dicaj melalui TnG",
     "Surau di level 4",
   ],
-  mapsUrl: "https://maps.google.com/?q=Star+Avenue+Tiffany+Hall",
-  wazeUrl: "https://waze.com/ul?q=Star%20Avenue",
+  mapsUrl:
+    "https://maps.google.com/?q=Star+Avenue+Lifestyle+Mall,+No.+3+Jalan+Zuhal+U5/179,+40150+Shah+Alam,+Selangor",
+  wazeUrl:
+    "https://waze.com/ul?q=Star%20Avenue%20Lifestyle%20Mall%2C%20Jalan%20Zuhal%20U5%2F179%2C%20Shah%20Alam",
 
   createdBy: "MILLENNIALS VENTURES",
   createdByUrl: "https://millennialsventures.com/",

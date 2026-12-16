@@ -413,7 +413,7 @@ export default function Invitation({ wishes }: { wishes: WishRow[] }) {
 
               <div
                 className="rv cdwrap"
-                style={{ left: 4, top: 262, width: 190, zIndex: 6 }}
+                style={{ left: 4, top: 262, width: 164, zIndex: 6 }}
               >
                 <div className="lbl">Counting Days</div>
                 <div className="cdnum">
@@ -585,9 +585,9 @@ export default function Invitation({ wishes }: { wishes: WishRow[] }) {
                 seisi keluarga hadir ke majlis perkahwinan anakanda kami
                 bersama pasangannya:
               </div>
-              <div className="couple">{CFG.groomFull}</div>
-              <div className="amp">&amp;</div>
               <div className="couple">{CFG.brideFull}</div>
+              <div className="amp">&amp;</div>
+              <div className="couple">{CFG.groomFull}</div>
             </div>
           </div>
 

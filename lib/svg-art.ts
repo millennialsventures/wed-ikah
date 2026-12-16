@@ -287,7 +287,7 @@ export function closedEnvelopeMarkup(label: string, word: string): string {
     (y + 5) +
     ' Z" fill="#0e1424" opacity=".85"/>' +
     (word
-      ? '<text x="190" y="118" text-anchor="middle" font-family="var(--font-greatvibes), cursive" font-size="58" fill="#fff">' +
+      ? '<text x="190" y="118" text-anchor="middle" font-family="var(--font-playfair), serif" font-style="italic" font-size="58" fill="#fff">' +
         word +
         "</text>"
       : "") +
@@ -346,7 +346,7 @@ export function vinylMarkup(): string {
       .join("") +
     '<circle cx="60" cy="60" r="20" fill="#f4f3ef"/><circle class="spindle" cx="60" cy="60" r="3" fill="#0e1424"/>' +
     '<defs><path id="vArc" d="M60 60 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/></defs>' +
-    '<text font-family="var(--font-cormorant), serif" font-size="11" letter-spacing="2.6" fill="#eef0f4">' +
+    '<text font-family="var(--font-baskerville), serif" font-size="11" letter-spacing="2.6" fill="#eef0f4">' +
     '<textPath href="#vArc" startOffset="27%">TAP TO PLAY</textPath></text></g>' +
     // Both icons are drawn; CSS shows play or pause from the .vinyl.spin state.
     '<path class="ico-play" d="M56 54 L70 60 L56 66 Z" fill="#1e2a44"/>' +
